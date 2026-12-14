@@ -1,0 +1,50 @@
+[
+  {
+    "query": "design the interface for the payments module",
+    "should_trigger": true
+  },
+  {
+    "query": "this module is shallow, how do we deepen it?",
+    "should_trigger": true
+  },
+  {
+    "query": "where should the seam go between billing and the payment provider?",
+    "should_trigger": true
+  },
+  {
+    "query": "design it twice: give me three alternative interfaces for the notifier",
+    "should_trigger": true
+  },
+  {
+    "query": "make the order service easier to test through its interface",
+    "should_trigger": true
+  },
+  {
+    "query": "is this wrapper class a pass-through? apply the deletion test",
+    "should_trigger": true
+  },
+  {
+    "query": "implement the payments module",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the bug in the notifier",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR for security",
+    "should_trigger": false
+  },
+  {
+    "query": "write unit tests for the order service",
+    "should_trigger": false
+  },
+  {
+    "query": "define the term 'invoice' in our glossary",
+    "should_trigger": false
+  },
+  {
+    "query": "plan the steps to add a new endpoint, read-only",
+    "should_trigger": false
+  }
+]

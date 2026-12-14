@@ -1,0 +1,54 @@
+[
+  {
+    "query": "create a skill that summarizes the git diff",
+    "should_trigger": true
+  },
+  {
+    "query": "scaffold a new skill for running database migrations safely",
+    "should_trigger": true
+  },
+  {
+    "query": "I keep explaining our release process, turn it into a skill",
+    "should_trigger": true
+  },
+  {
+    "query": "write a SKILL.md for generating changelogs",
+    "should_trigger": true
+  },
+  {
+    "query": "convert .claude/commands/deploy.md into a skill",
+    "should_trigger": true
+  },
+  {
+    "query": "new slash command that bumps the version and tags a release",
+    "should_trigger": true
+  },
+  {
+    "query": "make a skill",
+    "should_trigger": true
+  },
+  {
+    "query": "review my latest skill changes for bugs",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the failing test in the validator script",
+    "should_trigger": false
+  },
+  {
+    "query": "what skills do I have installed?",
+    "should_trigger": false
+  },
+  {
+    "query": "detect our coding conventions and write them as rules",
+    "should_trigger": false
+  },
+  {
+    "query": "create a new React component for the settings page",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how skills are loaded in Claude Code",
+    "should_trigger": false
+  }
+]

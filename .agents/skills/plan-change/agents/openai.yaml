@@ -1,0 +1,3 @@
+interface:
+  display_name: "Plan Change"
+  short_description: "Read-only plan in chat; nothing changes until approved"

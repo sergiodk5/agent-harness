@@ -1,0 +1,3 @@
+interface:
+  display_name: "Review Standards"
+  short_description: "Shared severity scale, evidence rules, and verdict contract for reviewers"

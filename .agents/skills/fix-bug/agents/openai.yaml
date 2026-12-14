@@ -1,0 +1,3 @@
+interface:
+  display_name: "Fix Bug"
+  short_description: "Tight repro loop, root cause, proven regression test"

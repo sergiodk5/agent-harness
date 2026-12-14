@@ -1,0 +1,5 @@
+interface:
+  display_name: "Infer Conventions"
+  short_description: "Record the codebase's conventions as path-scoped rules"
+policy:
+  allow_implicit_invocation: false

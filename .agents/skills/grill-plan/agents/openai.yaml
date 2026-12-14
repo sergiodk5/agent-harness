@@ -1,0 +1,3 @@
+interface:
+  display_name: "Grill Plan"
+  short_description: "Settle a plan's open decisions in rounds of questions"

@@ -1,0 +1,46 @@
+[
+  {
+    "query": "review this diff strictly",
+    "should_trigger": false
+  },
+  {
+    "query": "what counts as a blocking finding in our reviews?",
+    "should_trigger": true
+  },
+  {
+    "query": "act as a reviewer for US-004",
+    "should_trigger": true
+  },
+  {
+    "query": "apply our review bar to this change",
+    "should_trigger": true
+  },
+  {
+    "query": "how should review findings be formatted?",
+    "should_trigger": true
+  },
+  {
+    "query": "implement US-004",
+    "should_trigger": false
+  },
+  {
+    "query": "write a spec for invoices",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the failing test",
+    "should_trigger": false
+  },
+  {
+    "query": "break down the spec",
+    "should_trigger": false
+  },
+  {
+    "query": "explain this function",
+    "should_trigger": false
+  },
+  {
+    "query": "which severity should a missing error state get?",
+    "should_trigger": true
+  }
+]

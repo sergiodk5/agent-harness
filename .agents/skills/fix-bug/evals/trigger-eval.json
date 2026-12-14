@@ -1,0 +1,54 @@
+[
+  {
+    "query": "users get a 500 when they upload a PNG, fix it",
+    "should_trigger": true
+  },
+  {
+    "query": "this stack trace keeps showing up in Sentry, investigate",
+    "should_trigger": true
+  },
+  {
+    "query": "the totals are wrong after applying a discount, why?",
+    "should_trigger": true
+  },
+  {
+    "query": "debug why the job runs twice",
+    "should_trigger": true
+  },
+  {
+    "query": "regression: search stopped returning archived items since yesterday's deploy",
+    "should_trigger": true
+  },
+  {
+    "query": "bug in date parsing",
+    "should_trigger": true
+  },
+  {
+    "query": "CI is failing on the lint step, make it green",
+    "should_trigger": false
+  },
+  {
+    "query": "add a feature to export invoices as CSV",
+    "should_trigger": false
+  },
+  {
+    "query": "review my fix before I commit",
+    "should_trigger": false
+  },
+  {
+    "query": "refactor this module, it's hard to read",
+    "should_trigger": false
+  },
+  {
+    "query": "why did this endpoint get slow after yesterday's deploy?",
+    "should_trigger": true
+  },
+  {
+    "query": "explain how the retry logic works",
+    "should_trigger": false
+  },
+  {
+    "query": "optimize the dashboard queries, they could be faster",
+    "should_trigger": false
+  }
+]

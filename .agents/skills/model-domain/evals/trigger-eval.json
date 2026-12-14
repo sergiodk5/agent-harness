@@ -1,0 +1,50 @@
+[
+  {
+    "query": "what's the difference between an account and a customer in our system? let's define it",
+    "should_trigger": true
+  },
+  {
+    "query": "update CONTEXT.md with the new term 'subscription'",
+    "should_trigger": true
+  },
+  {
+    "query": "we keep mixing up order and purchase, sort out the terminology",
+    "should_trigger": true
+  },
+  {
+    "query": "record an ADR for using event sourcing on orders",
+    "should_trigger": true
+  },
+  {
+    "query": "build a glossary of our domain terms",
+    "should_trigger": true
+  },
+  {
+    "query": "should 'cancellation' mean full or partial? let's pin it down",
+    "should_trigger": true
+  },
+  {
+    "query": "rename the Account class to Customer across the codebase",
+    "should_trigger": false
+  },
+  {
+    "query": "write API docs for the orders endpoint",
+    "should_trigger": false
+  },
+  {
+    "query": "infer our coding conventions",
+    "should_trigger": false
+  },
+  {
+    "query": "review the diff",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how orders are persisted",
+    "should_trigger": false
+  },
+  {
+    "query": "create a README",
+    "should_trigger": false
+  }
+]

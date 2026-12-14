@@ -1,0 +1,3 @@
+interface:
+  display_name: "Resolve Conflicts"
+  short_description: "Resolve merge/rebase conflicts by intent, without committing"

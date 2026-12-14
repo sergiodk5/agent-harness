@@ -1,0 +1,42 @@
+[
+  {
+    "query": "I have merge conflicts after pulling main, help",
+    "should_trigger": true
+  },
+  {
+    "query": "resolve the conflicts in this rebase",
+    "should_trigger": true
+  },
+  {
+    "query": "git says both modified, fix the conflict markers",
+    "should_trigger": true
+  },
+  {
+    "query": "merge conflict in package.json and the user service",
+    "should_trigger": true
+  },
+  {
+    "query": "rebase onto main hit conflicts",
+    "should_trigger": true
+  },
+  {
+    "query": "rebase my branch onto main",
+    "should_trigger": false
+  },
+  {
+    "query": "undo my last commit",
+    "should_trigger": false
+  },
+  {
+    "query": "review the merge before I push",
+    "should_trigger": false
+  },
+  {
+    "query": "which branch changed this line?",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the failing tests after the merge",
+    "should_trigger": false
+  }
+]

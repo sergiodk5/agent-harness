@@ -1,0 +1,42 @@
+[
+  {
+    "query": "figure out our coding conventions and record them as rules",
+    "should_trigger": true
+  },
+  {
+    "query": "do we use form requests or inline validation? standardize it",
+    "should_trigger": true
+  },
+  {
+    "query": "document how we do things in this codebase for agents",
+    "should_trigger": true
+  },
+  {
+    "query": "infer conventions",
+    "should_trigger": true
+  },
+  {
+    "query": "set up project rules from the existing code patterns",
+    "should_trigger": true
+  },
+  {
+    "query": "review my diff against the conventions",
+    "should_trigger": false
+  },
+  {
+    "query": "create a skill for writing migrations",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the lint errors",
+    "should_trigger": false
+  },
+  {
+    "query": "write a README for the project",
+    "should_trigger": false
+  },
+  {
+    "query": "rename all services to follow our naming scheme",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,42 @@
+[
+  {
+    "query": "CI is red on my PR",
+    "should_trigger": true
+  },
+  {
+    "query": "the GitHub Actions build failed, make the checks pass",
+    "should_trigger": true
+  },
+  {
+    "query": "fix failing checks on PR 42",
+    "should_trigger": true
+  },
+  {
+    "query": "tests pass locally but fail in the pipeline",
+    "should_trigger": true
+  },
+  {
+    "query": "the lint job fails in CI, sort it out",
+    "should_trigger": true
+  },
+  {
+    "query": "write a new GitHub Actions workflow for deploys",
+    "should_trigger": false
+  },
+  {
+    "query": "users report a crash on checkout, find the bug",
+    "should_trigger": false
+  },
+  {
+    "query": "review the CI config for security issues",
+    "should_trigger": false
+  },
+  {
+    "query": "run the tests",
+    "should_trigger": false
+  },
+  {
+    "query": "speed up the CI pipeline",
+    "should_trigger": false
+  }
+]

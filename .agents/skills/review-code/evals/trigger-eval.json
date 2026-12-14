@@ -1,0 +1,50 @@
+[
+  {
+    "query": "review my changes",
+    "should_trigger": true
+  },
+  {
+    "query": "can you review PR 123 before I merge it?",
+    "should_trigger": true
+  },
+  {
+    "query": "check this branch against our best practices before I commit",
+    "should_trigger": true
+  },
+  {
+    "query": "look over the diff for security or performance problems",
+    "should_trigger": true
+  },
+  {
+    "query": "code review src/billing please",
+    "should_trigger": true
+  },
+  {
+    "query": "is feature/login ready to merge?",
+    "should_trigger": true
+  },
+  {
+    "query": "fix the bug where users can't log in",
+    "should_trigger": false
+  },
+  {
+    "query": "CI is red on my PR, make it pass",
+    "should_trigger": false
+  },
+  {
+    "query": "write tests for the invoice service",
+    "should_trigger": false
+  },
+  {
+    "query": "commit and push these changes",
+    "should_trigger": false
+  },
+  {
+    "query": "explain what this function does",
+    "should_trigger": false
+  },
+  {
+    "query": "refactor the payment module to use services",
+    "should_trigger": false
+  }
+]

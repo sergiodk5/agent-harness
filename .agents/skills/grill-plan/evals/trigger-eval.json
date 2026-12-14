@@ -1,0 +1,50 @@
+[
+  {
+    "query": "grill me on this plan",
+    "should_trigger": true
+  },
+  {
+    "query": "stress-test my design for the new billing flow before we build it",
+    "should_trigger": true
+  },
+  {
+    "query": "poke holes in this migration approach",
+    "should_trigger": true
+  },
+  {
+    "query": "interview me until we've settled the open questions on the caching layer",
+    "should_trigger": true
+  },
+  {
+    "query": "what decisions are still open in this plan? ask me about them",
+    "should_trigger": true
+  },
+  {
+    "query": "challenge my thinking on splitting the monolith",
+    "should_trigger": true
+  },
+  {
+    "query": "implement the approved plan",
+    "should_trigger": false
+  },
+  {
+    "query": "review my PR",
+    "should_trigger": false
+  },
+  {
+    "query": "plan how to add soft deletes, just a plan",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the failing checkout test",
+    "should_trigger": false
+  },
+  {
+    "query": "explain the caching layer",
+    "should_trigger": false
+  },
+  {
+    "query": "write an ADR for choosing Postgres",
+    "should_trigger": false
+  }
+]

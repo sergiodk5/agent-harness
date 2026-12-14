@@ -1,0 +1,42 @@
+[
+  {
+    "query": "how would you approach adding rate limiting? don't change anything yet",
+    "should_trigger": true
+  },
+  {
+    "query": "suggest how to refactor the auth module",
+    "should_trigger": true
+  },
+  {
+    "query": "what's the best way to implement soft deletes here? just a plan",
+    "should_trigger": true
+  },
+  {
+    "query": "propose an approach for splitting this service before we write code",
+    "should_trigger": true
+  },
+  {
+    "query": "sketch the changes needed to support multiple currencies",
+    "should_trigger": true
+  },
+  {
+    "query": "implement rate limiting on the login endpoint",
+    "should_trigger": false
+  },
+  {
+    "query": "review this PR",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the failing test",
+    "should_trigger": false
+  },
+  {
+    "query": "explain how the auth module works",
+    "should_trigger": false
+  },
+  {
+    "query": "create a skill for planning",
+    "should_trigger": false
+  }
+]
