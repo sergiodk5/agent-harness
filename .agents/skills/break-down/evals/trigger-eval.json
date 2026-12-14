@@ -1,0 +1,42 @@
+[
+  {
+    "query": "break the approved spec into stories",
+    "should_trigger": true
+  },
+  {
+    "query": "convert the PRD into story files",
+    "should_trigger": true
+  },
+  {
+    "query": "split docs/features/invoices/spec.md into tasks",
+    "should_trigger": true
+  },
+  {
+    "query": "create tickets from this spec",
+    "should_trigger": true
+  },
+  {
+    "query": "the spec is approved, now make the story JSON files",
+    "should_trigger": true
+  },
+  {
+    "query": "write a spec for exports",
+    "should_trigger": false
+  },
+  {
+    "query": "implement the next story",
+    "should_trigger": false
+  },
+  {
+    "query": "review the feature branch",
+    "should_trigger": false
+  },
+  {
+    "query": "plan the refactor",
+    "should_trigger": false
+  },
+  {
+    "query": "estimate how long this feature takes",
+    "should_trigger": false
+  }
+]

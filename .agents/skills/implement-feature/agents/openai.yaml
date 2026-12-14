@@ -1,0 +1,5 @@
+interface:
+  display_name: "Implement Feature"
+  short_description: "Idea to reviewed, committed stories with gates"
+policy:
+  allow_implicit_invocation: false

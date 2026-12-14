@@ -1,0 +1,3 @@
+interface:
+  display_name: "Implement Story"
+  short_description: "One story: implement, test, review, commit"

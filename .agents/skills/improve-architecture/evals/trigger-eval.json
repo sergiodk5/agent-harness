@@ -1,0 +1,26 @@
+[
+  {
+    "query": "/improve-architecture",
+    "should_trigger": true
+  },
+  {
+    "query": "/improve-architecture src/billing",
+    "should_trigger": true
+  },
+  {
+    "query": "/improve-architecture --since 3.months",
+    "should_trigger": true
+  },
+  {
+    "query": "our billing module is a mess",
+    "should_trigger": false
+  },
+  {
+    "query": "refactor this function",
+    "should_trigger": false
+  },
+  {
+    "query": "design the interface for the notifier",
+    "should_trigger": false
+  }
+]

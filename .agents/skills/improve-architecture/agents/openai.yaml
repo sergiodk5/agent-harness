@@ -1,0 +1,5 @@
+interface:
+  display_name: "Improve Architecture"
+  short_description: "Survey friction, design twice, plan behavior-preserving refactor stories"
+policy:
+  allow_implicit_invocation: false

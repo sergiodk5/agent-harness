@@ -1,0 +1,26 @@
+[
+  {
+    "query": "/fix-issue 123",
+    "should_trigger": true
+  },
+  {
+    "query": "/fix-issue https://github.com/acme/app/issues/88",
+    "should_trigger": true
+  },
+  {
+    "query": "/fix-issue checkout crashes on empty cart --auto",
+    "should_trigger": true
+  },
+  {
+    "query": "checkout crashes on empty cart, why?",
+    "should_trigger": false
+  },
+  {
+    "query": "fix issue 123",
+    "should_trigger": false
+  },
+  {
+    "query": "debug this stack trace",
+    "should_trigger": false
+  }
+]

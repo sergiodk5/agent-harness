@@ -1,0 +1,42 @@
+[
+  {
+    "query": "implement US-003",
+    "should_trigger": true
+  },
+  {
+    "query": "work on the next story of the invoices feature",
+    "should_trigger": true
+  },
+  {
+    "query": "build story US-001 for task-priority",
+    "should_trigger": true
+  },
+  {
+    "query": "continue with the next story",
+    "should_trigger": true
+  },
+  {
+    "query": "redo US-004 with the review findings",
+    "should_trigger": true
+  },
+  {
+    "query": "write a spec for this feature",
+    "should_trigger": false
+  },
+  {
+    "query": "break down the spec",
+    "should_trigger": false
+  },
+  {
+    "query": "fix this production bug",
+    "should_trigger": false
+  },
+  {
+    "query": "review PR 42",
+    "should_trigger": false
+  },
+  {
+    "query": "implement a quick one-line fix to the README",
+    "should_trigger": false
+  }
+]

@@ -1,0 +1,281 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Harness Dashboard</title>
+<style>
+:root {
+  --bg: #f6f7f9; --panel: #ffffff; --ink: #1c2230; --muted: #667085; --line: #e3e6ec;
+  --accent: #3b5bdb; --ok: #2b8a3e; --warn: #c77700; --bad: #c92a2a; --gap: #862e9c; --idle: #98a2b3;
+  --chip-bg: #eef1f6; --shadow: 0 1px 2px rgba(16,24,40,.06), 0 1px 3px rgba(16,24,40,.08);
+}
+@media (prefers-color-scheme: dark) {
+  :root { --bg: #0f1218; --panel: #171b23; --ink: #e6e9ef; --muted: #98a2b3; --line: #262c37;
+    --accent: #7c95ff; --ok: #51cf66; --warn: #fcc419; --bad: #ff6b6b; --gap: #da77f2; --idle: #5c6575;
+    --chip-bg: #212734; --shadow: none; }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 14px/1.45 system-ui, -apple-system, "Segoe UI", sans-serif; }
+header { display: flex; gap: 16px; align-items: center; flex-wrap: wrap; padding: 14px 20px; border-bottom: 1px solid var(--line); background: var(--panel); position: sticky; top: 0; z-index: 2; }
+header h1 { font-size: 16px; margin: 0; }
+select { font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; }
+.live { margin-left: auto; color: var(--muted); font-size: 12px; display: flex; align-items: center; gap: 6px; }
+.dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+.dot.stale { background: var(--bad); }
+main { padding: 16px 20px 40px; display: grid; gap: 16px; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; box-shadow: var(--shadow); }
+.panel h2 { font-size: 13px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 10px; }
+.needs { border-color: var(--warn); }
+.needs .item { padding: 8px 0; border-top: 1px solid var(--line); }
+.needs .item:first-of-type { border-top: 0; }
+.needs .what { font-weight: 600; }
+.summary { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: baseline; }
+.summary .title { font-size: 18px; font-weight: 650; }
+.muted { color: var(--muted); }
+.badge { display: inline-block; white-space: nowrap; font-size: 11px; font-weight: 600; padding: 1px 7px; border-radius: 999px; background: var(--chip-bg); color: var(--muted); }
+.badge.high { color: var(--bad); } .badge.medium { color: var(--warn); } .badge.low { color: var(--ok); }
+.badge.APPROVE { color: var(--ok); } .badge.ESCALATE { color: var(--warn); }
+.progress { height: 6px; background: var(--chip-bg); border-radius: 99px; overflow: hidden; min-width: 160px; flex: 1; }
+.progress > span { display: block; height: 100%; background: var(--ok); }
+.board { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 12px; align-items: start; }
+.col h3 { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: var(--muted); margin: 0 0 8px; display: flex; justify-content: space-between; }
+.card { display: block; width: 100%; text-align: left; font: inherit; color: inherit; background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 10px; margin-bottom: 8px; cursor: pointer; box-shadow: var(--shadow); }
+.card:hover, .card:focus-visible { border-color: var(--accent); outline: none; }
+.card.asking { border-color: var(--warn); }
+.card .top { display: flex; gap: 6px; align-items: center; font-size: 12px; color: var(--muted); }
+.card .name { margin: 4px 0 6px; font-weight: 600; }
+.reviews { width: 100%; font-size: 12px; margin-top: 8px; }
+.reviews th, .reviews td { padding: 3px 4px; border: 0; border-top: 1px solid var(--line); font-weight: 400; white-space: nowrap; }
+.reviews thead th { border-top: 0; color: var(--muted); font-size: 11px; }
+.verdict { color: var(--idle); }
+.verdict.APPROVED, .verdict.carried { color: var(--ok); }
+.verdict.CHANGES_REQUESTED { color: var(--bad); }
+.verdict.STORY_GAP { color: var(--gap); }
+.verdict.carried { opacity: .6; }
+.verdict.unrecorded { text-decoration: underline dotted; }
+.branch-review { margin-top: 12px; max-width: 420px; }
+.empty { color: var(--idle); font-size: 12px; padding: 6px 0; }
+dialog { width: min(980px, 96vw); max-height: 90vh; border: 1px solid var(--line); border-radius: 12px; padding: 0; background: var(--panel); color: var(--ink); }
+dialog::backdrop { background: rgba(0,0,0,.4); }
+.sheet-bar { position: sticky; top: 0; display: grid; grid-template-columns: 1fr auto auto; gap: 10px; align-items: center; padding: 12px 18px; background: var(--panel); border-bottom: 1px solid var(--line); }
+.sheet-bar strong { font-size: 16px; }
+#sheet-content { padding: 16px 18px; min-height: 50vh; }
+#sheet-content pre { white-space: pre-wrap; overflow-wrap: anywhere; font: 12.5px/1.5 ui-monospace, SFMono-Regular, Menlo, monospace; margin: 0; }
+#sheet-content img { max-width: 100%; border: 1px solid var(--line); }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+td, th { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
+.banner { color: var(--bad); }
+@media (max-width: 700px) { .sheet-bar { grid-template-columns: 1fr auto; } .sheet-bar strong { grid-column: 1 / -1; } }
+</style>
+</head>
+<body>
+<header>
+  <h1 id="repo">Harness</h1>
+  <select id="feature" aria-label="Feature"></select>
+  <div class="live"><span class="dot" id="dot"></span><span id="status">connecting…</span></div>
+</header>
+<main id="main"></main>
+<dialog id="sheet" aria-labelledby="sheet-name">
+  <form method="dialog" class="sheet-bar">
+    <strong id="sheet-name"></strong>
+    <select id="sheet-page" aria-label="Page"></select>
+    <button>Close</button>
+  </form>
+  <div id="sheet-content"></div>
+</dialog>
+<script>
+const COLUMNS = [
+  ['todo', 'To do'], ['in_progress', 'Implementing'], ['implemented', 'Testing'], ['in_review', 'In review'],
+  ['changes_requested', 'Changes requested'], ['done', 'Done'], ['blocked', 'Blocked'],
+];
+const VERDICTS = {
+  APPROVED: ['✓', 'approved'], CHANGES_REQUESTED: ['✗', 'changes'], STORY_GAP: ['?', 'story gap'], pending: ['…', 'reviewing'], carried: ['✓', 'kept'],
+};
+let data = null, selected = localStorage.getItem('harness-feature') || null, openStory = null;
+
+function esc(value) {
+  const holder = document.createElement('span');
+  holder.textContent = value ?? '';
+  return holder.innerHTML.replaceAll('"', '&quot;');
+}
+const ms = (iso) => iso ? Date.parse(iso) : NaN;
+function dur(msec) {
+  if (!isFinite(msec) || msec < 0) return '';
+  const m = Math.round(msec / 60000);
+  return m < 60 ? `${m}m` : `${Math.floor(m / 60)}h ${m % 60}m`;
+}
+const statusEvents = (story) => (story.events || []).filter((e) => e.event === 'status');
+
+function timing(story) {
+  const ev = statusEvents(story);
+  if (!ev.length) return '';
+  const last = ev[ev.length - 1];
+  if (story.status === 'done') return `took ${dur(ms(last.at) - ms(ev[0].at))}`;
+  return `${dur(Date.now() - ms(last.at))} here`;
+}
+
+function verdictCell(round, reviewer, prefix, reports, latest) {
+  const recorded = round.verdicts?.[reviewer];
+  if (!recorded) return '<td></td>';
+  const reported = recorded === 'pending' && reports?.[`${prefix}-r${round.round}-${reviewer}.md`];
+  const verdict = reported || recorded;
+  const [symbol, word] = VERDICTS[verdict] || ['', verdict];
+  const hint = [word, round.models?.[reviewer], reported && 'from the report, not recorded yet'].filter(Boolean).join(', ');
+  return `<td class="verdict ${esc(verdict)} ${reported ? 'unrecorded' : ''}" title="${esc(hint)}" aria-label="${esc(hint)}">${symbol}${latest ? ` ${esc(word)}` : ''}</td>`;
+}
+
+function reviewTable(rounds, prefix, reports) {
+  if (!rounds?.length) return '';
+  const reviewers = [...new Set(rounds.flatMap((round) => Object.keys(round.verdicts || {})))];
+  const head = rounds.map((round) => `<th scope="col">${esc(round.round)}</th>`).join('');
+  const rows = reviewers.map((reviewer) => `<tr><th scope="row">${esc(reviewer.replace('-reviewer', ''))}</th>${
+    rounds.map((round) => verdictCell(round, reviewer, prefix, reports, round === rounds.at(-1))).join('')}</tr>`);
+  return `<table class="reviews"><thead><tr><th scope="col">Round</th>${head}</tr></thead><tbody>${rows.join('')}</tbody></table>`;
+}
+
+function needsYou(run) {
+  const items = [];
+  for (const s of run.stories) {
+    if (s.question) items.push({ id: s.id, what: `${s.id} is waiting on you`, detail: s.question });
+    if (s.status === 'blocked') items.push({ id: s.id, what: `${s.id} is blocked`, detail: (s.notes || '').split('\n').pop() });
+    const r = (s.rounds || []).at(-1);
+    if (r && Object.values(r.verdicts || {}).includes('STORY_GAP') && s.status !== 'done')
+      items.push({ id: s.id, what: `${s.id}: a reviewer reported a story gap`, detail: 'Open the story to read the review.' });
+  }
+  const ap = run.feature.approval;
+  if (ap && ap.decision === 'ESCALATE')
+    items.push({ id: null, what: `Approver escalated (grade ${ap.grade})`, detail: 'Read decision.md for what to decide.' });
+  return items;
+}
+
+function render() {
+  const main = document.getElementById('main');
+  const runs = data.runs;
+  document.getElementById('repo').textContent = data.repo;
+  const sel = document.getElementById('feature');
+  if (!runs.length) {
+    sel.hidden = true;
+    main.innerHTML = '<div class="panel">No runs yet. Start one with <code>/implement-feature</code>; its state appears in <code>.agents/runs/</code>.</div>';
+    return;
+  }
+  if (!runs.some((r) => r.slug === selected)) selected = runs[0].slug;
+  sel.hidden = runs.length < 2;
+  sel.innerHTML = runs.map((r) => `<option value="${esc(r.slug)}" ${r.slug === selected ? 'selected' : ''}>${esc(r.feature.feature || r.slug)}</option>`).join('');
+  const run = runs.find((r) => r.slug === selected);
+  const f = run.feature, stories = run.stories;
+  const done = stories.filter((s) => s.status === 'done').length;
+  const firstAt = Math.min(...stories.flatMap((s) => statusEvents(s).map((e) => ms(e.at))));
+  const asks = needsYou(run);
+  const errors = [f, ...stories].filter((x) => x.error).map((x) => `<div class="banner">${esc(x.error)}</div>`).join('');
+
+  const needsHtml = asks.length ? `<section class="panel needs"><h2>Needs you</h2>${asks.map((a) =>
+    `<div class="item"><div class="what">${esc(a.what)}</div><div>${esc(a.detail)}</div></div>`).join('')}</section>` : '';
+  const branch = reviewTable(f.branchRounds, 'branch', run.reportVerdicts);
+  const approval = f.approval ? `<span class="badge ${esc(f.approval.decision)}">${esc(f.approval.decision)} · grade ${esc(f.approval.grade)}</span>` : '';
+  const summary = `<section class="panel"><div class="summary">
+      <span class="title">${esc(f.feature || run.slug)}</span>
+      <span class="muted">${esc(f.branch || '')} → ${esc(f.baseBranch || '')}</span>
+      <span>${done}/${stories.length} stories</span>
+      <div class="progress" aria-hidden="true"><span style="width:${stories.length ? (100 * done / stories.length) : 0}%"></span></div>
+      ${isFinite(firstAt) ? `<span class="muted">running ${dur(Date.now() - firstAt)}</span>` : ''}
+      ${approval}
+    </div>${branch ? `<div class="branch-review"><span class="muted">Whole-branch review</span>${branch}</div>` : ''}${errors}</section>`;
+
+  const cols = COLUMNS.filter(([key]) => key !== 'blocked' || stories.some((s) => s.status === 'blocked')).map(([key, label]) => {
+    const cards = stories.filter((s) => s.status === key).map((s) => `
+      <button class="card ${s.question ? 'asking' : ''}" data-story="${esc(s.id)}">
+        <div class="top"><span>${esc(s.id)}</span><span class="badge ${esc(s.risk)}">${esc(s.risk)}</span>
+          ${s.attempts ? `<span class="badge">fix ${s.attempts}</span>` : ''}<span style="margin-left:auto">${esc(timing(s))}</span></div>
+        <div class="name">${esc(s.title)}</div>
+        ${reviewTable(s.rounds, s.id, run.reportVerdicts)}
+      </button>`).join('');
+    return `<section class="col"><h3><span>${label}</span><span>${stories.filter((s) => s.status === key).length || ''}</span></h3>${cards || '<div class="empty">—</div>'}</section>`;
+  }).join('');
+
+  const backlog = data.backlog ? `<details class="panel"><summary>Backlog</summary><pre>${esc(data.backlog)}</pre></details>` : '';
+  main.innerHTML = needsHtml + summary + `<div class="board">${cols}</div>` + backlog;
+}
+
+function storyDetail(s) {
+  const crit = (s.acceptanceCriteria || []).map((a) => `<tr><td>${a.evidence ? '✓' : '·'}</td><td><b>${esc(a.id)}</b> ${esc(a.text)}${a.evidence ? `<div class="muted">${esc(a.evidence)}</div>` : ''}</td></tr>`).join('');
+  const ev = statusEvents(s);
+  const ended = (e, i) => i + 1 < ev.length ? ms(ev[i + 1].at) : (e.status === 'done' ? NaN : Date.now());
+  const phases = ev.map((e, i) => `<tr><td>${esc(e.status)}</td><td>${dur(ended(e, i) - ms(e.at)) || '—'}</td><td class="muted">${new Date(e.at).toLocaleTimeString()}</td></tr>`).join('');
+  return `<p>${esc(s.story)}</p>${s.question ? `<p><b>Waiting on you:</b> ${esc(s.question)}</p>` : ''}
+    <h3>Acceptance criteria</h3><table>${crit}</table>
+    <h3>Time per phase</h3><table>${phases || '<tr><td class="muted">no events yet</td></tr>'}</table>
+    <h3>Files in scope</h3><pre>${esc((s.files || []).join('\n'))}</pre>`;
+}
+
+const currentRun = () => data.runs.find((run) => run.slug === selected);
+const byId = (id) => document.getElementById(id);
+
+function pageOptions(run, story) {
+  const folder = `.agents/runs/${run.slug}`;
+  const group = (label, pages) => pages.length
+    ? `<optgroup label="${label}">${pages.map(([name, path]) => `<option value="${esc(path)}">${esc(name)}</option>`).join('')}</optgroup>` : '';
+  const reviews = run.reviews.filter((name) => name.startsWith(`${story.id}-`))
+    .map((name) => [name.slice(story.id.length + 1).replace('.md', ''), `${folder}/reviews/${name}`]);
+  const screenshots = run.screenshots.filter((name) => name.startsWith(story.id))
+    .map((name) => [name, `${folder}/screenshots/${name}`]);
+  const feature = [['progress.md', `${folder}/progress.md`]];
+  if (run.feature.spec) feature.unshift(['spec.md', run.feature.spec]);
+  return `<option value="">Story</option>${group('Reviews', reviews)}${group('Screenshots', screenshots)}${group('Feature', feature)}`;
+}
+
+async function showPage(path) {
+  const content = byId('sheet-content');
+  if (!path) {
+    content.innerHTML = storyDetail(currentRun().stories.find((story) => story.id === openStory));
+    return;
+  }
+  const url = `/api/file?path=${encodeURIComponent(path)}`;
+  if (path.endsWith('.png')) {
+    content.innerHTML = `<img src="${url}" alt="${esc(path)}">`;
+    return;
+  }
+  const response = await fetch(url, { cache: 'no-store' });
+  const text = response.ok ? await response.text() : 'Not found';
+  if (byId('sheet-page').value === path) content.innerHTML = `<pre>${esc(text)}</pre>`;
+}
+
+function openSheet(id) {
+  const run = currentRun();
+  const story = run.stories.find((candidate) => candidate.id === id);
+  openStory = id;
+  byId('sheet-name').textContent = `${story.id} · ${story.title}`;
+  byId('sheet-page').innerHTML = pageOptions(run, story);
+  showPage('');
+  byId('sheet').showModal();
+}
+
+byId('main').addEventListener('click', (event) => {
+  const card = event.target.closest('[data-story]');
+  if (card) openSheet(card.dataset.story);
+});
+byId('sheet-page').addEventListener('change', (event) => showPage(event.target.value));
+document.getElementById('feature').addEventListener('change', (e) => {
+  selected = e.target.value;
+  try { localStorage.setItem('harness-feature', selected); } catch (_) {}
+  render();
+});
+
+async function poll() {
+  const status = document.getElementById('status'), dot = document.getElementById('dot');
+  try {
+    const res = await fetch('/api/state', { cache: 'no-store' });
+    data = await res.json();
+    render();
+    dot.classList.remove('stale');
+    status.textContent = `updated ${new Date().toLocaleTimeString()}`;
+  } catch (err) {
+    dot.classList.add('stale');
+    status.textContent = `server unreachable (${err.message})`;
+  }
+}
+poll();
+setInterval(poll, 2000);
+</script>
+</body>
+</html>

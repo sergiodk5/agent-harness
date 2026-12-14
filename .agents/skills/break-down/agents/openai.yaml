@@ -1,0 +1,3 @@
+interface:
+  display_name: "Break Down"
+  short_description: "Turn an approved spec into validated story files"

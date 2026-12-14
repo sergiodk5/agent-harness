@@ -1,0 +1,26 @@
+[
+  {
+    "query": "implement the whole invoices feature",
+    "should_trigger": false
+  },
+  {
+    "query": "build this feature end to end",
+    "should_trigger": false
+  },
+  {
+    "query": "take my idea to committed code",
+    "should_trigger": false
+  },
+  {
+    "query": "/implement-feature invoices",
+    "should_trigger": true
+  },
+  {
+    "query": "/implement-feature habit tracker idea",
+    "should_trigger": true
+  },
+  {
+    "query": "/implement-feature task-priority --auto",
+    "should_trigger": true
+  }
+]

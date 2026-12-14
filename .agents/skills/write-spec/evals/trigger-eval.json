@@ -1,0 +1,50 @@
+[
+  {
+    "query": "I want to build a feature that lets users export invoices as PDF",
+    "should_trigger": true
+  },
+  {
+    "query": "write a PRD for team invitations",
+    "should_trigger": true
+  },
+  {
+    "query": "help me define requirements and user stories for a new onboarding flow",
+    "should_trigger": true
+  },
+  {
+    "query": "I have an idea for a new project, a habit tracker",
+    "should_trigger": true
+  },
+  {
+    "query": "turn this idea into a spec before we code anything",
+    "should_trigger": true
+  },
+  {
+    "query": "we need a spec for the billing webhook feature",
+    "should_trigger": true
+  },
+  {
+    "query": "break this approved spec into stories",
+    "should_trigger": false
+  },
+  {
+    "query": "implement US-003",
+    "should_trigger": false
+  },
+  {
+    "query": "fix the login bug",
+    "should_trigger": false
+  },
+  {
+    "query": "review my diff",
+    "should_trigger": false
+  },
+  {
+    "query": "plan how to rename this module, read-only",
+    "should_trigger": false
+  },
+  {
+    "query": "grill me on my caching design",
+    "should_trigger": false
+  }
+]
