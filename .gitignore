@@ -1,0 +1,11 @@
+.claude/settings.local.json
+CLAUDE.local.md
+.claude/agent-memory-local/
+.DS_Store
+.env
+.env.*
+!.env.example
+*.log
+__pycache__/
+.claude/worktrees/
+.agents/runs/
