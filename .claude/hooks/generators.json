@@ -1,0 +1,92 @@
+{
+  "_doc": "Files that a project CLI generates. enforce-generators.py blocks creating them by hand. Projects add or override entries in .claude/generators.json (same shape). A framework applies when any detect.files exists or any detect.packageDeps is in package.json.",
+  "nest": {
+    "detect": { "files": ["nest-cli.json"], "packageDeps": ["@nestjs/cli"] },
+    "help": "npx nest generate --help",
+    "rules": [
+      { "glob": "src/**/*.module.ts", "command": "npx nest generate module <name>" },
+      { "glob": "src/**/*.controller.ts", "command": "npx nest generate controller <name>" },
+      { "glob": "src/**/*.service.ts", "command": "npx nest generate service <name>" },
+      { "glob": "src/**/*.guard.ts", "command": "npx nest generate guard <name>" },
+      { "glob": "src/**/*.interceptor.ts", "command": "npx nest generate interceptor <name>" },
+      { "glob": "src/**/*.pipe.ts", "command": "npx nest generate pipe <name>" },
+      { "glob": "src/**/*.filter.ts", "command": "npx nest generate filter <name>" },
+      { "glob": "src/**/*.middleware.ts", "command": "npx nest generate middleware <name>" },
+      { "glob": "src/**/*.gateway.ts", "command": "npx nest generate gateway <name>" },
+      { "glob": "src/**/*.resolver.ts", "command": "npx nest generate resolver <name>" },
+      { "glob": "src/**/*.decorator.ts", "command": "npx nest generate decorator <name>" },
+      { "glob": "src/**/*.dto.ts", "command": "npx nest generate class <path>/<name>.dto --flat --no-spec" },
+      { "glob": "src/**/*.entity.ts", "command": "npx nest generate class <path>/<name>.entity --flat --no-spec" }
+    ]
+  },
+  "typeorm": {
+    "detect": { "packageDeps": ["typeorm"] },
+    "help": "npx typeorm --help",
+    "rules": [
+      { "glob": "**/migrations/*.ts", "command": "npx typeorm migration:create <dir>/migrations/<Name>" }
+    ]
+  },
+  "prisma": {
+    "detect": { "files": ["prisma/schema.prisma"] },
+    "help": "npx prisma --help",
+    "rules": [
+      { "glob": "prisma/migrations/**", "command": "npx prisma migrate dev --create-only --name <name>" }
+    ]
+  },
+  "laravel": {
+    "detect": { "files": ["artisan"] },
+    "help": "php artisan list make",
+    "rules": [
+      { "glob": "app/Models/Scopes/**/*.php", "command": "php artisan make:scope <Name>" },
+      { "glob": "app/Jobs/Middleware/**/*.php", "command": "php artisan make:job-middleware <Name>" },
+      { "glob": "app/Models/**/*.php", "command": "php artisan make:model <Name> --no-interaction" },
+      { "glob": "app/Http/Controllers/**/*.php", "command": "php artisan make:controller <Name> --no-interaction" },
+      { "glob": "app/Http/Requests/**/*.php", "command": "php artisan make:request <Name> --no-interaction" },
+      { "glob": "app/Http/Resources/**/*.php", "command": "php artisan make:resource <Name> --no-interaction" },
+      { "glob": "app/Http/Middleware/**/*.php", "command": "php artisan make:middleware <Name> --no-interaction" },
+      { "glob": "app/Policies/**/*.php", "command": "php artisan make:policy <Name> --no-interaction" },
+      { "glob": "app/Jobs/**/*.php", "command": "php artisan make:job <Name> --no-interaction" },
+      { "glob": "app/Events/**/*.php", "command": "php artisan make:event <Name> --no-interaction" },
+      { "glob": "app/Listeners/**/*.php", "command": "php artisan make:listener <Name> --no-interaction" },
+      { "glob": "app/Mail/**/*.php", "command": "php artisan make:mail <Name> --no-interaction" },
+      { "glob": "app/Notifications/**/*.php", "command": "php artisan make:notification <Name> --no-interaction" },
+      { "glob": "app/Console/Commands/**/*.php", "command": "php artisan make:command <Name> --no-interaction" },
+      { "glob": "app/Providers/**/*.php", "command": "php artisan make:provider <Name> --no-interaction" },
+      { "glob": "app/Rules/**/*.php", "command": "php artisan make:rule <Name> --no-interaction" },
+      { "glob": "app/Observers/**/*.php", "command": "php artisan make:observer <Name> --no-interaction" },
+      { "glob": "app/Casts/**/*.php", "command": "php artisan make:cast <Name> --no-interaction" },
+      { "glob": "app/Enums/**/*.php", "command": "php artisan make:enum <Name> --no-interaction" },
+      { "glob": "app/View/Components/**/*.php", "command": "php artisan make:component <Name> --no-interaction" },
+      { "glob": "database/migrations/*.php", "command": "php artisan make:migration <name> --no-interaction" },
+      { "glob": "database/factories/**/*.php", "command": "php artisan make:factory <Name> --no-interaction" },
+      { "glob": "database/seeders/**/*.php", "command": "php artisan make:seeder <Name> --no-interaction" },
+      { "glob": "tests/Feature/**/*Test.php", "command": "php artisan make:test <Name> --no-interaction" },
+      { "glob": "tests/Unit/**/*Test.php", "command": "php artisan make:test <Name> --unit --no-interaction" }
+    ]
+  },
+  "rails": {
+    "detect": { "files": ["bin/rails"] },
+    "help": "bin/rails generate --help",
+    "rules": [
+      { "glob": "app/models/**/*.rb", "command": "bin/rails generate model <Name>" },
+      { "glob": "app/controllers/**/*_controller.rb", "command": "bin/rails generate controller <Name>" },
+      { "glob": "app/jobs/**/*.rb", "command": "bin/rails generate job <name>" },
+      { "glob": "app/mailers/**/*.rb", "command": "bin/rails generate mailer <Name>" },
+      { "glob": "app/channels/**/*.rb", "command": "bin/rails generate channel <Name>" },
+      { "glob": "db/migrate/*.rb", "command": "bin/rails generate migration <Name>" },
+      { "glob": "lib/tasks/*.rake", "command": "bin/rails generate task <namespace>" },
+      { "glob": "app/helpers/**/*_helper.rb", "command": "bin/rails generate helper <Name>" },
+      { "glob": "app/mailboxes/**/*_mailbox.rb", "command": "bin/rails generate mailbox <Name>" },
+      { "glob": "app/javascript/controllers/*_controller.js", "command": "bin/rails generate stimulus <name>" },
+      { "glob": "test/integration/**/*_test.rb", "command": "bin/rails generate integration_test <name>" },
+      { "glob": "test/system/**/*_test.rb", "command": "bin/rails generate system_test <name>" }
+    ]
+  },
+  "django": {
+    "detect": { "files": ["manage.py"] },
+    "help": "python manage.py help",
+    "rules": [
+      { "glob": "**/migrations/[0-9]*.py", "command": "python manage.py makemigrations <app>" }
+    ]
+  }
+}
