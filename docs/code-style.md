@@ -1,0 +1,28 @@
+# Code style
+
+- **Lint and format automatically**: a linter for bug patterns plus an opinionated formatter, both run in CI and on commit.
+- **Naming**
+  - `lowerCamelCase` for variables and functions
+  - `UpperCamelCase` for classes and types
+  - `UPPER_SNAKE_CASE` for global/static constants
+  - Descriptive but short
+- **Name all functions**, including callbacks, so profiles and stack traces stay readable.
+- **Prefer immutable bindings**; use a mutable binding only when the value must change.
+- **Declare dependencies at the top of the file**, not inside functions.
+- **Use strict equality** and avoid implicit type coercion.
+- **Use async/await (or the language's equivalent)** for asynchronous flow instead of nested callbacks.
+- **Keep modules side-effect free on load.**
+- **Refactor with static analysis** (duplication, complexity) and fail CI on regressions.
+- **Don't switch the type checker off.** Where a value's type isn't known, say so (`unknown` in TypeScript) and narrow it with a check before use. A cast is a promise nothing verifies, so prefer a check; tests can be looser.
+- **Re-export types as type-only** from barrel/index files, so consumers don't pull in runtime code.
+- **Name repeated or constrained domain values** as enums or constants. One-off literals don't need a constant.
+- **Use Unicode-aware length and case functions** for user-facing text.
+- **Share one implementation of retry, delay, and debounce.** Hand-written copies differ in their edge cases, and each needs its own tests.
+- **Put user-facing strings in translation files** when the app is localized.
+- **Don't add comments; make the code explain itself.** A comment is a sign the code needs a better name or an extracted function. Add one only when it's truly valuable to the codebase's owners (a constraint, workaround, or external behavior the code can't express), in the fewest words. Docstrings and API doc comments are allowed where the project uses them, kept to what a caller needs. Delete commented-out code, section banners, change narration, and TODOs without an issue reference. Design rationale goes in the PR body or an ADR.
+- **Justify every lint suppression** on the same line, scoped as narrowly as possible.
+- **Search before creating.** Look for an existing implementation (utility, component, service) before adding a new one.
+- **When deleting or renaming, remove every reference**: imports, exports, registries, translation keys, docs.
+- **Check git history and the linked issue before removing non-obvious code.** It may be a deliberate bug fix.
+- **Getters are pure**: no side effects or async work.
+- **Lint and format only changed files**, and keep formatting-only changes out of logic commits.
