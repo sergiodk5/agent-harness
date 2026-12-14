@@ -1,0 +1,26 @@
+[
+  {
+    "query": "/adopt-harness ~/Code/myapp",
+    "should_trigger": true
+  },
+  {
+    "query": "/adopt-harness ../shop --update",
+    "should_trigger": true
+  },
+  {
+    "query": "/adopt-harness ~/Code/api --stack rails",
+    "should_trigger": true
+  },
+  {
+    "query": "install the npm dependencies",
+    "should_trigger": false
+  },
+  {
+    "query": "set up pre-commit hooks",
+    "should_trigger": false
+  },
+  {
+    "query": "copy these files to the other repo",
+    "should_trigger": false
+  }
+]

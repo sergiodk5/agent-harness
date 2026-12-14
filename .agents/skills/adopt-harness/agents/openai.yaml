@@ -1,0 +1,5 @@
+interface:
+  display_name: "Adopt Harness"
+  short_description: "Install or update agent-harness in another repository"
+policy:
+  allow_implicit_invocation: false
